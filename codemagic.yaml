@@ -1,0 +1,24 @@
+workflows:
+  bassclip-unsigned:
+    name: BassClip unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate project
+        script: xcodegen generate
+      - name: Build
+        script: |
+          xcodebuild -project BassClip.xcodeproj -scheme BassClip -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        script: |
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/BassClip.app Payload/
+          zip -r BassClip.ipa Payload
+    artifacts:
+      - BassClip.ipa

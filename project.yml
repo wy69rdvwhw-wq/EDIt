@@ -1,0 +1,30 @@
+name: BassClip
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  BassClip:
+    type: application
+    platform: iOS
+    sources:
+      - App.swift
+      - Sound.swift
+      - SoundView.swift
+      - Renderer.swift
+      - Studio.swift
+      - VideoView.swift
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: BassClip
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: Saves your bass boosted videos to Photos.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.myname.bassclip
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    scheme: {}
